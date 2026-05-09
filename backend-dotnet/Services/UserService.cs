@@ -91,8 +91,8 @@ namespace EmployeeManagement.Api.Services
             var experience = await _context.PreviousWorkExperiences.Where(e => e.UserId == id).ToListAsync();
             _context.PreviousWorkExperiences.RemoveRange(experience);
 
-            var dsrs = await _context.Dsrs.Where(d => d.UserId == id).ToListAsync();
-            _context.Dsrs.RemoveRange(dsrs);
+            var dsrSubmissions = await _context.DsrSubmissions.Where(d => d.UserId == id).ToListAsync();
+            _context.DsrSubmissions.RemoveRange(dsrSubmissions);
 
             var reportings = await _context.EmployeeReportings.Where(e => e.EmployeeId == id || e.ManagerId == id).ToListAsync();
             _context.EmployeeReportings.RemoveRange(reportings);

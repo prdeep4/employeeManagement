@@ -13,7 +13,8 @@ namespace EmployeeManagement.Api.Data
         public DbSet<Department> Departments { get; set; }
         public DbSet<Designation> Designations { get; set; }
         public DbSet<Project> Projects { get; set; }
-        public DbSet<Dsr> Dsrs { get; set; }
+        public DbSet<DsrSubmission> DsrSubmissions { get; set; }
+        public DbSet<DsrTask> DsrTasks { get; set; }
         public DbSet<EmployeeReporting> EmployeeReportings { get; set; }
         public DbSet<PersonalDetail> PersonalDetails { get; set; }
         public DbSet<PresentDetail> PresentDetails { get; set; }
