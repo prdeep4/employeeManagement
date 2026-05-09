@@ -31,6 +31,9 @@ namespace EmployeeManagement.Api.Services
 
         public async Task<DsrSubmissionResponseDto> CreateSubmissionAsync(long userId, CreateDsrSubmissionDto dto)
         {
+            if (dto.Tasks == null || dto.Tasks.Count == 0)
+                throw new InvalidOperationException("At least one task is required.");
+
             var normalizedDate = dto.DsrDate.Date;
             var duplicate = await _context.DsrSubmissions
                 .AnyAsync(s => s.UserId == userId && s.DsrDate == normalizedDate);
@@ -59,6 +62,9 @@ namespace EmployeeManagement.Api.Services
 
         public async Task<DsrSubmissionResponseDto?> UpdateSubmissionAsync(long userId, long submissionId, CreateDsrSubmissionDto dto)
         {
+            if (dto.Tasks == null || dto.Tasks.Count == 0)
+                throw new InvalidOperationException("At least one task is required.");
+
             var submission = await _context.DsrSubmissions
                 .Include(s => s.Tasks)
                 .FirstOrDefaultAsync(s => s.Id == submissionId && s.UserId == userId);
@@ -202,6 +208,17 @@ namespace EmployeeManagement.Api.Services
                     Description = p.Description,
                     Status = p.Status
                 }).ToListAsync();
+        }
+
+        // ── Authorization ────────────────────────────────────────────────────────
+
+        public async Task<bool> HasPermissionAsync(long userTypeId, string permission)
+        {
+            return await _context.UserTypePermissionMappings
+                .Include(m => m.Permission)
+                .AnyAsync(m => m.UserTypeId == userTypeId
+                            && m.Permission != null
+                            && m.Permission.Permission == permission);
         }
 
         // ── Private helpers ──────────────────────────────────────────────────────

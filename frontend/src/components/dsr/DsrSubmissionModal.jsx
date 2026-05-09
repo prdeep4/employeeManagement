@@ -12,7 +12,7 @@ const DsrSubmissionModal = ({ show, submission, onClose, onSaved }) => {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    dsrService.getProjects().then(setProjects).catch(() => {});
+    dsrService.getProjects().then(setProjects).catch(() => setError('Failed to load projects. Please close and try again.'));
   }, []);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const DsrSubmissionModal = ({ show, submission, onClose, onSaved }) => {
       const t = tasks[i];
       if (!t.projectId) return `Task ${i + 1}: Please select a project.`;
       if (!t.taskTitle?.trim()) return `Task ${i + 1}: Task title is required.`;
-      if (!t.hoursWorked || Number(t.hoursWorked) <= 0) return `Task ${i + 1}: Hours must be greater than 0.`;
+      if (!t.hoursWorked || Number(t.hoursWorked) < 0.5) return `Task ${i + 1}: Hours must be at least 0.5.`;
     }
     return null;
   };

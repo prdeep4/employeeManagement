@@ -20,5 +20,8 @@ namespace EmployeeManagement.Api.Interfaces
 
         // Shared
         Task<IEnumerable<ProjectDto>> GetProjectsAsync();
+
+        // Authorization helper
+        Task<bool> HasPermissionAsync(long userTypeId, string permission);
     }
 }

@@ -102,6 +102,13 @@ namespace EmployeeManagement.Api.Controllers
         {
             var userId = GetCurrentUserId();
             if (userId == null) return Unauthorized();
+
+            var userTypeId = GetCurrentUserTypeId();
+            if (userTypeId == null) return Unauthorized();
+
+            var hasPermission = await _dsrService.HasPermissionAsync(userTypeId.Value, "MENU_DSR_REVIEW");
+            if (!hasPermission) return Forbid();
+
             var result = await _dsrService.GetReviewQueueAsync(userId.Value);
             return Ok(result);
         }
@@ -111,6 +118,13 @@ namespace EmployeeManagement.Api.Controllers
         {
             var userId = GetCurrentUserId();
             if (userId == null) return Unauthorized();
+
+            var userTypeId = GetCurrentUserTypeId();
+            if (userTypeId == null) return Unauthorized();
+
+            var hasPermission = await _dsrService.HasPermissionAsync(userTypeId.Value, "MENU_DSR_REVIEW");
+            if (!hasPermission) return Forbid();
+
             try
             {
                 var result = await _dsrService.ReviewSubmissionAsync(userId.Value, id, dto);
@@ -131,6 +145,12 @@ namespace EmployeeManagement.Api.Controllers
             [FromQuery] DateTime? date,
             [FromQuery] string? status)
         {
+            var userTypeId = GetCurrentUserTypeId();
+            if (userTypeId == null) return Unauthorized();
+
+            var hasPermission = await _dsrService.HasPermissionAsync(userTypeId.Value, "DSR_VIEW_ALL");
+            if (!hasPermission) return Forbid();
+
             var result = await _dsrService.GetAllSubmissionsAsync(userId, date, status);
             return Ok(result);
         }
@@ -149,6 +169,12 @@ namespace EmployeeManagement.Api.Controllers
         private long? GetCurrentUserId()
         {
             var claim = User.FindFirst("userId")?.Value;
+            return long.TryParse(claim, out var id) ? id : null;
+        }
+
+        private long? GetCurrentUserTypeId()
+        {
+            var claim = User.FindFirst("userTypeId")?.Value;
             return long.TryParse(claim, out var id) ? id : null;
         }
     }
