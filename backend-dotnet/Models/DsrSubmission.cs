@@ -18,9 +18,11 @@ namespace EmployeeManagement.Api.Models
         [ForeignKey("UserId")]
         public User? User { get; set; }
 
-        [Column("dsr_date")]
+        [Column("dsr_date", TypeName = "date")]
         public DateTime DsrDate { get; set; }
 
+        [Column("status")]
+        [MaxLength(20)]
         public string Status { get; set; } = "DRAFT";
 
         [Column("manager_remarks")]

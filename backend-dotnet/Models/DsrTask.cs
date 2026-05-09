@@ -22,6 +22,8 @@ namespace EmployeeManagement.Api.Models
         [ForeignKey("ProjectId")]
         public Project? Project { get; set; }
 
+        [Required]
+        [MaxLength(300)]
         [Column("task_title")]
         public string TaskTitle { get; set; } = string.Empty;
 
