@@ -101,6 +101,8 @@ namespace EmployeeManagement.Api.Services
             submission.Status = "PENDING";
             submission.SubmittedAt = DateTime.UtcNow;
             submission.ManagerRemarks = null;
+            submission.ReviewedByUserId = null;
+            submission.ReviewedAt = null;
 
             await _context.SaveChangesAsync();
             return await GetSubmissionDtoAsync(submission.Id);
@@ -125,8 +127,8 @@ namespace EmployeeManagement.Api.Services
         public async Task<IEnumerable<DsrSubmissionResponseDto>> GetReviewQueueAsync(long managerId)
         {
             var reporteeIds = await _context.EmployeeReportings
-                .Where(r => r.ManagerId == managerId)
-                .Select(r => r.EmployeeId ?? 0)
+                .Where(r => r.ManagerId == managerId && r.EmployeeId.HasValue)
+                .Select(r => r.EmployeeId!.Value)
                 .ToListAsync();
 
             var submissions = await _context.DsrSubmissions
@@ -143,8 +145,8 @@ namespace EmployeeManagement.Api.Services
         public async Task<DsrSubmissionResponseDto?> ReviewSubmissionAsync(long managerId, long submissionId, ReviewDsrDto dto)
         {
             var reporteeIds = await _context.EmployeeReportings
-                .Where(r => r.ManagerId == managerId)
-                .Select(r => r.EmployeeId ?? 0)
+                .Where(r => r.ManagerId == managerId && r.EmployeeId.HasValue)
+                .Select(r => r.EmployeeId!.Value)
                 .ToListAsync();
 
             var submission = await _context.DsrSubmissions
@@ -154,7 +156,11 @@ namespace EmployeeManagement.Api.Services
             if (submission.Status != "PENDING")
                 throw new InvalidOperationException("Only PENDING submissions can be reviewed.");
 
-            submission.Status = dto.Action.ToUpper() == "APPROVE" ? "APPROVED" : "REJECTED";
+            var normalizedAction = dto.Action.ToUpper();
+            if (normalizedAction != "APPROVE" && normalizedAction != "REJECT")
+                throw new InvalidOperationException("Action must be 'APPROVE' or 'REJECT'.");
+
+            submission.Status = normalizedAction == "APPROVE" ? "APPROVED" : "REJECTED";
             submission.ManagerRemarks = dto.ManagerRemarks;
             submission.ReviewedByUserId = managerId;
             submission.ReviewedAt = DateTime.UtcNow;
@@ -167,11 +173,10 @@ namespace EmployeeManagement.Api.Services
 
         public async Task<IEnumerable<DsrSubmissionResponseDto>> GetAllSubmissionsAsync(long? userId, DateTime? date, string? status)
         {
-            var query = _context.DsrSubmissions
+            IQueryable<DsrSubmission> query = _context.DsrSubmissions
                 .Include(s => s.Tasks).ThenInclude(t => t.Project)
                 .Include(s => s.User)
-                .Include(s => s.ReviewedByUser)
-                .AsQueryable();
+                .Include(s => s.ReviewedByUser);
 
             if (userId.HasValue)
                 query = query.Where(s => s.UserId == userId.Value);
