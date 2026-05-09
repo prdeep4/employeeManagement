@@ -91,7 +91,7 @@ const MyDsrPage = () => {
                   <th>Date</th>
                   <th>Status</th>
                   <th>Total Hours</th>
-                  <th>Submitted</th>
+                  <th>Submitted At</th>
                   <th>Actions</th>
                 </tr>
               </thead>
