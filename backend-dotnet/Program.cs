@@ -45,6 +45,7 @@ builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.ICredentialProvisio
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IProfileService, EmployeeManagement.Api.Services.ProfileService>();
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IConfigurationService, EmployeeManagement.Api.Services.ConfigurationService>();
 builder.Services.AddSingleton<EmployeeManagement.Api.Interfaces.IExceptionFileLogService, EmployeeManagement.Api.Services.ExceptionFileLogService>();
+builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IDsrService, EmployeeManagement.Api.Services.DsrService>();
 
 builder.Services.AddControllers(options =>
 {
