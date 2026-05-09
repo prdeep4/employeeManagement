@@ -7,6 +7,7 @@ import DsrTaskRow from '../../components/dsr/DsrTaskRow';
 const MyDsrPage = () => {
   const [submissions, setSubmissions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [expandedId, setExpandedId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingSubmission, setEditingSubmission] = useState(null);
@@ -19,6 +20,7 @@ const MyDsrPage = () => {
       setSubmissions(Array.isArray(data) ? data : []);
     } catch {
       setSubmissions([]);
+      setLoadError('Failed to load your DSR submissions. Please refresh the page.');
     } finally {
       setLoading(false);
     }
@@ -75,6 +77,10 @@ const MyDsrPage = () => {
         </div>
       )}
 
+      {loadError && (
+        <div className="alert alert-danger">{loadError}</div>
+      )}
+
       {loading ? (
         <div className="text-center py-5"><div className="spinner-border" /></div>
       ) : submissions.length === 0 ? (
@@ -103,7 +109,8 @@ const MyDsrPage = () => {
                         <button
                           className="btn btn-sm btn-link p-0"
                           onClick={() => toggleExpand(sub.id)}
-                          title={expandedId === sub.id ? 'Collapse' : 'Expand tasks'}
+                          aria-label={expandedId === sub.id ? 'Collapse tasks' : 'Expand tasks'}
+                          aria-expanded={expandedId === sub.id}
                         >
                           {expandedId === sub.id ? '▲' : '▼'}
                         </button>

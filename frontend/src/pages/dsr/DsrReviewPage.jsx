@@ -6,9 +6,11 @@ import DsrTaskRow from '../../components/dsr/DsrTaskRow';
 const DsrReviewPage = () => {
   const [submissions, setSubmissions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [expandedId, setExpandedId] = useState(null);
   const [remarks, setRemarks] = useState({});
   const [actionMsg, setActionMsg] = useState('');
+  const [actionError, setActionError] = useState('');
   const [processing, setProcessing] = useState(null);
 
   const load = async () => {
@@ -18,6 +20,7 @@ const DsrReviewPage = () => {
       setSubmissions(Array.isArray(data) ? data : []);
     } catch {
       setSubmissions([]);
+      setLoadError('Failed to load the DSR review queue. Please refresh the page.');
     } finally {
       setLoading(false);
     }
@@ -29,6 +32,7 @@ const DsrReviewPage = () => {
 
   const handleReview = async (id, action) => {
     setActionMsg('');
+    setActionError('');
     setProcessing(`${id}-${action}`);
     try {
       await dsrService.reviewSubmission(id, {
@@ -38,7 +42,7 @@ const DsrReviewPage = () => {
       setActionMsg(`DSR ${action === 'APPROVE' ? 'approved' : 'rejected'} successfully.`);
       await load();
     } catch (err) {
-      setActionMsg(err?.response?.data?.message || 'Action failed.');
+      setActionError(err?.response?.data?.message || 'Action failed.');
     } finally {
       setProcessing(null);
     }
@@ -53,6 +57,17 @@ const DsrReviewPage = () => {
           {actionMsg}
           <button type="button" className="btn-close" onClick={() => setActionMsg('')} />
         </div>
+      )}
+
+      {actionError && (
+        <div className="alert alert-danger alert-dismissible">
+          {actionError}
+          <button type="button" className="btn-close" onClick={() => setActionError('')} />
+        </div>
+      )}
+
+      {loadError && (
+        <div className="alert alert-danger">{loadError}</div>
       )}
 
       {loading ? (
@@ -83,7 +98,8 @@ const DsrReviewPage = () => {
                         <button
                           className="btn btn-sm btn-link p-0"
                           onClick={() => toggleExpand(sub.id)}
-                          title="View tasks"
+                          aria-label={expandedId === sub.id ? 'Collapse tasks' : 'View tasks'}
+                          aria-expanded={expandedId === sub.id}
                         >
                           {expandedId === sub.id ? '▲' : '▼'}
                         </button>
