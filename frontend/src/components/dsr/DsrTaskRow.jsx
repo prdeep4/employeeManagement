@@ -15,11 +15,12 @@ const DsrTaskRow = ({ index, task, projects, onChange, onRemove, readOnly }) => 
       )}
       <div className="row g-2">
         <div className="col-md-4">
-          <label className="form-label fw-semibold">Project <span className="text-danger">*</span></label>
+          <label htmlFor={`task-${index}-project`} className="form-label fw-semibold">Project <span className="text-danger">*</span></label>
           {readOnly ? (
             <div className="form-control-plaintext">{task.projectName || task.projectId}</div>
           ) : (
             <select
+              id={`task-${index}-project`}
               className="form-select form-select-sm"
               value={task.projectId || ''}
               onChange={e => handle('projectId', Number(e.target.value))}
@@ -33,11 +34,12 @@ const DsrTaskRow = ({ index, task, projects, onChange, onRemove, readOnly }) => 
           )}
         </div>
         <div className="col-md-5">
-          <label className="form-label fw-semibold">Task Title <span className="text-danger">*</span></label>
+          <label htmlFor={`task-${index}-title`} className="form-label fw-semibold">Task Title <span className="text-danger">*</span></label>
           {readOnly ? (
             <div className="form-control-plaintext">{task.taskTitle}</div>
           ) : (
             <input
+              id={`task-${index}-title`}
               type="text"
               className="form-control form-control-sm"
               value={task.taskTitle || ''}
@@ -48,15 +50,19 @@ const DsrTaskRow = ({ index, task, projects, onChange, onRemove, readOnly }) => 
           )}
         </div>
         <div className="col-md-3">
-          <label className="form-label fw-semibold">Hours <span className="text-danger">*</span></label>
+          <label htmlFor={`task-${index}-hours`} className="form-label fw-semibold">Hours <span className="text-danger">*</span></label>
           {readOnly ? (
             <div className="form-control-plaintext">{task.hoursWorked}h</div>
           ) : (
             <input
+              id={`task-${index}-hours`}
               type="number"
               className="form-control form-control-sm"
               value={task.hoursWorked || ''}
-              onChange={e => handle('hoursWorked', parseFloat(e.target.value))}
+              onChange={e => {
+                const raw = e.target.value;
+                handle('hoursWorked', raw === '' ? '' : parseFloat(raw));
+              }}
               step="0.5"
               min="0.5"
               max="24"
@@ -65,11 +71,12 @@ const DsrTaskRow = ({ index, task, projects, onChange, onRemove, readOnly }) => 
           )}
         </div>
         <div className="col-12">
-          <label className="form-label fw-semibold">Description</label>
+          <label htmlFor={`task-${index}-desc`} className="form-label fw-semibold">Description</label>
           {readOnly ? (
             <div className="form-control-plaintext text-muted small">{task.taskDescription || '—'}</div>
           ) : (
             <textarea
+              id={`task-${index}-desc`}
               className="form-control form-control-sm"
               rows={2}
               value={task.taskDescription || ''}
