@@ -1,0 +1,17 @@
+.app-topbar {
+  flex-shrink: 0;
+  background-color: var(--app-shell-bg, #212529);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  min-height: var(--app-shell-header-height, 3.5rem);
+  display: flex;
+  align-items: center;
+}
+
+.app-topbar-inner {
+  width: 100%;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  min-height: var(--app-shell-header-height, 3.5rem);
+  box-sizing: border-box;
+}
