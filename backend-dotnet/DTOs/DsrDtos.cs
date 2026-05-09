@@ -31,7 +31,7 @@ namespace EmployeeManagement.Api.DTOs
 
     public class CreateDsrTaskDto
     {
-        [Required]
+        [Range(1, long.MaxValue, ErrorMessage = "A valid project must be selected.")]
         public long ProjectId { get; set; }
 
         [Required]
@@ -40,7 +40,6 @@ namespace EmployeeManagement.Api.DTOs
 
         public string? TaskDescription { get; set; }
 
-        [Required]
         [Range(0.5, 24)]
         public decimal HoursWorked { get; set; }
     }
@@ -50,7 +49,6 @@ namespace EmployeeManagement.Api.DTOs
         [Required]
         public DateTime DsrDate { get; set; }
 
-        [Required]
         [MinLength(1, ErrorMessage = "At least one task is required.")]
         public List<CreateDsrTaskDto> Tasks { get; set; } = new();
     }
@@ -58,7 +56,8 @@ namespace EmployeeManagement.Api.DTOs
     public class ReviewDsrDto
     {
         [Required]
-        public string Action { get; set; } = string.Empty; // "APPROVE" or "REJECT"
+        [RegularExpression("^(APPROVE|REJECT)$", ErrorMessage = "Action must be 'APPROVE' or 'REJECT'.")]
+        public string Action { get; set; } = string.Empty;
 
         public string? ManagerRemarks { get; set; }
     }
