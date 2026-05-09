@@ -9,6 +9,8 @@ import Users from '../pages/users/Users';
 import CredentialProvisioning from '../pages/credentials/CredentialProvisioning';
 import ProfilePage from '../pages/profile/ProfilePage';
 import ConfigurationPage from '../pages/configurations/ConfigurationPage';
+import MyDsrPage from '../pages/dsr/MyDsrPage';
+import DsrReviewPage from '../pages/dsr/DsrReviewPage';
 import Unauthorized from '../pages/unauthorized/Unauthorized';
 import NotFound from '../pages/notfound/NotFound';
 import { AuthContext } from '../context/AuthContext';
@@ -29,7 +31,7 @@ const AppRoutes = () => {
         path="/login"
         element={isAuth ? <Navigate to="/dashboard" replace /> : <Login />}
       />
-      
+
       <Route path="/" element={<MainLayout />}>
         <Route
           path="dashboard"
@@ -81,6 +83,24 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute requiredPermissionKey="MENU_USERS">
               <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="my-dsr"
+          element={
+            <ProtectedRoute>
+              <MyDsrPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="dsr-review"
+          element={
+            <ProtectedRoute requiredPermissionKey="MENU_DSR_REVIEW">
+              <DsrReviewPage />
             </ProtectedRoute>
           }
         />

@@ -11,6 +11,8 @@ const Sidebar = () => {
   const showDashboard = hasRelativePermission(permissions, 'MENU_DASHBOARD');
   const showUsers = hasRelativePermission(permissions, 'MENU_USERS');
   const showCredentials = hasRelativePermission(permissions, 'MENU_CREDENTIALS');
+  const showDsrReview = hasRelativePermission(permissions, 'MENU_DSR_REVIEW');
+
   const defaultTo = showDashboard
     ? '/dashboard'
     : showUsers
@@ -48,6 +50,18 @@ const Sidebar = () => {
               </NavLink>
             </li>
           </>
+        )}
+        <li>
+          <NavLink className="nav-link" to="/my-dsr">
+            My DSR
+          </NavLink>
+        </li>
+        {showDsrReview && (
+          <li>
+            <NavLink className="nav-link" to="/dsr-review">
+              DSR Review
+            </NavLink>
+          </li>
         )}
         <li>
           <NavLink className="nav-link" to="/my-profile">
