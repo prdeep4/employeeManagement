@@ -20,14 +20,17 @@ IF @ManagerTypeId IS NOT NULL AND @DsrReviewPermId IS NOT NULL
     VALUES (@ManagerTypeId, @DsrReviewPermId);
 GO
 
--- Assign DSR_VIEW_ALL to the Admin/HR user type
-DECLARE @AdminTypeId BIGINT = (SELECT TOP 1 id FROM user_types WHERE type_name LIKE '%Admin%' OR type_name LIKE '%HR%');
+-- Assign DSR_VIEW_ALL to all Admin/HR user types
 DECLARE @DsrAdminPermId BIGINT = (SELECT id FROM system_permissions WHERE [permission] = 'DSR_VIEW_ALL');
-IF @AdminTypeId IS NOT NULL AND @DsrAdminPermId IS NOT NULL
-    AND NOT EXISTS (
-        SELECT 1 FROM user_type_permission_mapping
-        WHERE user_type_id = @AdminTypeId AND permission_id = @DsrAdminPermId
-    )
+IF @DsrAdminPermId IS NOT NULL
+BEGIN
     INSERT INTO user_type_permission_mapping (user_type_id, permission_id)
-    VALUES (@AdminTypeId, @DsrAdminPermId);
+    SELECT ut.id, @DsrAdminPermId
+    FROM user_types ut
+    WHERE (ut.type_name LIKE '%Admin%' OR ut.type_name LIKE '%HR%')
+      AND NOT EXISTS (
+          SELECT 1 FROM user_type_permission_mapping
+          WHERE user_type_id = ut.id AND permission_id = @DsrAdminPermId
+      );
+END
 GO
