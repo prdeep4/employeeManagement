@@ -14,5 +14,7 @@
 :r 12_previous_work_experience.sql
 :r 13_system_permissions.sql
 :r 14_user_type_permission_mapping.sql
+:r 15_holidays.sql
+:r 16_leaves.sql
 
 PRINT 'All tables created successfully.'

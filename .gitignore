@@ -1,0 +1,52 @@
+# ─── OS ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Editors / IDE ────────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.ntvs*
+*.njsproj
+*.sw?
+
+# ─── Frontend (Node / Vite) ─────────────────────────────────────────
+node_modules/
+/frontend/dist
+/frontend/dist-ssr
+*.local
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Backend (.NET / Visual Studio) ────────────────────────────────
+/backend-dotnet/[Bb]in/
+/backend-dotnet/[Oo]bj/
+/backend-dotnet/[Ll]og/
+/backend-dotnet/[Ll]ogs/
+/backend-dotnet/.vs/
+/backend-dotnet/*.user
+/backend-dotnet/**/*.pubxml.user
+
+# Ad-hoc publish / verify output folders (repo-specific)
+/backend-dotnet/build-verify-out/
+/backend-dotnet/build-verify-out-balance/
+/backend-dotnet/build-verify-out2/
+# Scratch helpers under the API folder (nested obj/*.cs must not compile into the main API project)
+/backend-dotnet/tools/
+
+# ─── Secrets (never commit) ────────────────────────────────────────
+*.pfx
+*.snk
+.env
+.env.*
+!.env.example

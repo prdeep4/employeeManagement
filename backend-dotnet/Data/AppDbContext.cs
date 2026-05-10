@@ -22,10 +22,20 @@ namespace EmployeeManagement.Api.Data
         public DbSet<PreviousWorkExperience> PreviousWorkExperiences { get; set; }
         public DbSet<SystemPermission> SystemPermissions { get; set; }
         public DbSet<UserTypePermissionMapping> UserTypePermissionMappings { get; set; }
+        public DbSet<HolidayCalendar> HolidayCalendars { get; set; }
+        public DbSet<HolidayCalendarDay> HolidayCalendarDays { get; set; }
+        public DbSet<Shift> Shifts { get; set; }
+        public DbSet<LeaveType> LeaveTypes { get; set; }
+        public DbSet<EmployeeLeaveBalance> EmployeeLeaveBalances { get; set; }
+        public DbSet<LeaveRequest> LeaveRequests { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<LeaveRequest>()
+                .Property(x => x.CreatedAt)
+                .HasDefaultValueSql("GETDATE()");
             
             // Any specific fluent API configurations can go here
         }

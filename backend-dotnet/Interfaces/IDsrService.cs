@@ -15,6 +15,9 @@ namespace EmployeeManagement.Api.Interfaces
         Task<IEnumerable<DsrSubmissionResponseDto>> GetReviewQueueAsync(long managerId);
         Task<DsrSubmissionResponseDto?> ReviewSubmissionAsync(long managerId, long submissionId, ReviewDsrDto dto);
 
+        // HR/Admin review endpoint
+        Task<DsrSubmissionResponseDto?> ReviewSubmissionAsAdminAsync(long reviewerUserId, long submissionId, ReviewDsrDto dto);
+
         // Admin endpoint
         Task<IEnumerable<DsrSubmissionResponseDto>> GetAllSubmissionsAsync(long? userId, DateTime? date, string? status);
 

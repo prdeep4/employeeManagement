@@ -1,11 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { Container, Tabs, Tab, Card } from 'react-bootstrap';
 import DepartmentTab from './tabs/DepartmentTab';
 import DesignationTab from './tabs/DesignationTab';
 import ProjectTab from './tabs/ProjectTab';
 import ReportingMappingTab from './tabs/ReportingMappingTab';
+import HolidayCalendarTab from './tabs/HolidayCalendarTab';
+import ShiftTab from './tabs/ShiftTab';
+import LeaveTypeTab from './tabs/LeaveTypeTab';
+import LeaveBalanceTab from './tabs/LeaveBalanceTab';
+import { PermissionContext } from '../../context/PermissionContext';
+import { hasRelativePermission } from '../../utils/permission';
 
 const ConfigurationPage = () => {
+    const { permissions } = useContext(PermissionContext);
+    const showHolidays = hasRelativePermission(permissions, 'HOLIDAY_CONFIG_MANAGE');
+    const showLeaves = hasRelativePermission(permissions, 'LEAVE_CONFIG_MANAGE');
     const [key, setKey] = useState('departments');
 
     return (
@@ -34,6 +43,26 @@ const ConfigurationPage = () => {
                         <Tab eventKey="reporting" title="Reporting Structure">
                             <ReportingMappingTab />
                         </Tab>
+                        {showHolidays && (
+                            <Tab eventKey="holidayCalendars" title="Holiday Calendars">
+                                <HolidayCalendarTab />
+                            </Tab>
+                        )}
+                        {showHolidays && (
+                            <Tab eventKey="shifts" title="Shifts">
+                                <ShiftTab />
+                            </Tab>
+                        )}
+                        {showLeaves && (
+                            <Tab eventKey="leaveTypes" title="Leave Types">
+                                <LeaveTypeTab />
+                            </Tab>
+                        )}
+                        {showLeaves && (
+                            <Tab eventKey="leaveBalances" title="Leave Balances">
+                                <LeaveBalanceTab />
+                            </Tab>
+                        )}
                     </Tabs>
                 </Card.Body>
             </Card>

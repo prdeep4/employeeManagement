@@ -14,6 +14,7 @@ CREATE TABLE [present_details] (
     [status] NVARCHAR(50) NULL,
     [appraisal_date] DATETIME NULL,
     [next_appraisal_date] DATETIME NULL,
+    [shift_id] BIGINT NULL,
     CONSTRAINT [FK_present_users] FOREIGN KEY ([user_id]) REFERENCES [users]([id]),
     CONSTRAINT [FK_present_departments] FOREIGN KEY ([department_id]) REFERENCES [departments]([id]),
     CONSTRAINT [FK_present_designations] FOREIGN KEY ([designation_id]) REFERENCES [designations]([id]),

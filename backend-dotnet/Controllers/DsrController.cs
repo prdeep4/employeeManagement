@@ -155,6 +155,30 @@ namespace EmployeeManagement.Api.Controllers
             return Ok(result);
         }
 
+        [HttpPut("admin/review/{id}")]
+        public async Task<IActionResult> ReviewSubmissionAsAdmin(long id, [FromBody] ReviewDsrDto dto)
+        {
+            var userId = GetCurrentUserId();
+            if (userId == null) return Unauthorized();
+
+            var userTypeId = GetCurrentUserTypeId();
+            if (userTypeId == null) return Unauthorized();
+
+            var hasPermission = await _dsrService.HasPermissionAsync(userTypeId.Value, "DSR_VIEW_ALL");
+            if (!hasPermission) return Forbid();
+
+            try
+            {
+                var result = await _dsrService.ReviewSubmissionAsAdminAsync(userId.Value, id, dto);
+                if (result == null) return NotFound(new { message = "Submission not found." });
+                return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         // ── Shared endpoint ─────────────────────────────────────────────────────
 
         [HttpGet("projects")]

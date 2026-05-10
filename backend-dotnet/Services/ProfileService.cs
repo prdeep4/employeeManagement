@@ -21,7 +21,10 @@ namespace EmployeeManagement.Api.Services
             if (user == null) return null;
 
             var personal = await _context.PersonalDetails.FirstOrDefaultAsync(p => p.UserId == userId);
-            var present = await _context.PresentDetails.FirstOrDefaultAsync(p => p.UserId == userId);
+            var present = await _context.PresentDetails
+                .Include(p => p.Shift!)
+                    .ThenInclude(s => s!.HolidayCalendar)
+                .FirstOrDefaultAsync(p => p.UserId == userId);
             var education = await _context.EducationDetails.Where(e => e.UserId == userId).ToListAsync();
             var experience = await _context.PreviousWorkExperiences.Where(e => e.UserId == userId).ToListAsync();
 
@@ -85,6 +88,9 @@ namespace EmployeeManagement.Api.Services
                 existing.OfficialEmail = detail.OfficialEmail;
                 existing.OfficialPhone = detail.OfficialPhone;
                 existing.Status = detail.Status;
+                existing.AppraisalDate = detail.AppraisalDate;
+                existing.NextAppraisalDate = detail.NextAppraisalDate;
+                existing.ShiftId = detail.ShiftId;
             }
             else
             {

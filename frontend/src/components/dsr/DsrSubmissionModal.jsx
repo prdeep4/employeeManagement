@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DsrTaskRow from './DsrTaskRow';
-import dsrService from '../../../services/dsrService';
+import dsrService from '../../services/dsrService';
 
 const emptyTask = () => ({ projectId: '', taskTitle: '', taskDescription: '', hoursWorked: '' });
 

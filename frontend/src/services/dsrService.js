@@ -43,6 +43,11 @@ const dsrService = {
     return response.data;
   },
 
+  reviewSubmissionAsAdmin: async (id, reviewPayload) => {
+    const response = await api.put(`/dsr/admin/review/${id}`, reviewPayload);
+    return response.data;
+  },
+
   // Shared
   getProjects: async () => {
     const response = await api.get('/dsr/projects');

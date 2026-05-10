@@ -175,6 +175,28 @@ namespace EmployeeManagement.Api.Services
             return await GetSubmissionDtoAsync(submission.Id);
         }
 
+        public async Task<DsrSubmissionResponseDto?> ReviewSubmissionAsAdminAsync(long reviewerUserId, long submissionId, ReviewDsrDto dto)
+        {
+            var submission = await _context.DsrSubmissions
+                .FirstOrDefaultAsync(s => s.Id == submissionId);
+
+            if (submission == null) return null;
+            if (submission.Status != "PENDING")
+                throw new InvalidOperationException("Only PENDING submissions can be reviewed.");
+
+            var normalizedAction = dto.Action.ToUpper();
+            if (normalizedAction != "APPROVE" && normalizedAction != "REJECT")
+                throw new InvalidOperationException("Action must be 'APPROVE' or 'REJECT'.");
+
+            submission.Status = normalizedAction == "APPROVE" ? "APPROVED" : "REJECTED";
+            submission.ManagerRemarks = dto.ManagerRemarks;
+            submission.ReviewedByUserId = reviewerUserId;
+            submission.ReviewedAt = DateTime.UtcNow;
+
+            await _context.SaveChangesAsync();
+            return await GetSubmissionDtoAsync(submission.Id);
+        }
+
         // ── Admin ────────────────────────────────────────────────────────────────
 
         public async Task<IEnumerable<DsrSubmissionResponseDto>> GetAllSubmissionsAsync(long? userId, DateTime? date, string? status)

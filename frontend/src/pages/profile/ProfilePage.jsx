@@ -4,6 +4,7 @@ import { useForm, useFieldArray } from 'react-hook-form';
 import profileService from '../../services/profileService';
 import configurationService from '../../services/configurationService';
 import userService from '../../services/userService';
+import holidayService from '../../services/holidayService';
 import { AuthContext } from '../../context/AuthContext';
 import { PermissionContext } from '../../context/PermissionContext';
 import { hasRelativePermission } from '../../utils/permission';
@@ -28,6 +29,7 @@ const ProfilePage = () => {
   const [departments, setDepartments] = useState([]);
   const [designations, setDesignations] = useState([]);
   const [managers, setManagers] = useState([]);
+  const [shiftsList, setShiftsList] = useState([]);
 
   // Form setups
   const personalForm = useForm();
@@ -36,6 +38,7 @@ const ProfilePage = () => {
       departmentId: '',
       designationId: '',
       reportingManagerId: '',
+      shiftId: '',
       status: ''
     }
   });
@@ -85,13 +88,15 @@ const ProfilePage = () => {
           pr.departmentId = pr.departmentId || '';
           pr.designationId = pr.designationId || '';
           pr.reportingManagerId = pr.reportingManagerId || '';
-          
+          pr.shiftId = pr.shiftId != null && pr.shiftId !== '' ? String(pr.shiftId) : '';
+
           presentForm.reset(pr);
         } else {
           presentForm.reset({
             departmentId: '',
             designationId: '',
             reportingManagerId: '',
+            shiftId: '',
             status: ''
           });
         }
@@ -121,13 +126,15 @@ const ProfilePage = () => {
 
     const loadOptions = async () => {
       try {
-        const [depts, desigs, usersData] = await Promise.all([
+        const [depts, desigs, usersData, shiftsData] = await Promise.all([
           configurationService.getDepartments(),
           configurationService.getDesignations(),
-          userService.getAllUsers()
+          userService.getAllUsers(),
+          holidayService.getShiftsForProfile().catch(() => []),
         ]);
         setDepartments(depts || []);
         setDesignations(desigs || []);
+        setShiftsList(Array.isArray(shiftsData) ? shiftsData : []);
         
         let allUsers = Array.isArray(usersData) ? usersData : usersData.users || [];
         setManagers(allUsers.filter(u => Number(u.id) !== Number(effectiveUserId)));
@@ -166,7 +173,8 @@ const ProfilePage = () => {
         departmentId: data.departmentId ? Number(data.departmentId) : null,
         designationId: data.designationId ? Number(data.designationId) : null,
         projectId: data.projectId ? Number(data.projectId) : null,
-        reportingManagerId: data.reportingManagerId ? Number(data.reportingManagerId) : null
+        reportingManagerId: data.reportingManagerId ? Number(data.reportingManagerId) : null,
+        shiftId: data.shiftId ? Number(data.shiftId) : null,
       };
       await profileService.updatePresentDetail(effectiveUserId, payload);
       showSuccess('Present details saved!');
@@ -375,8 +383,35 @@ const ProfilePage = () => {
                     ))}
                   </select>
                 </div>
-                <div className="col-md-12 text-muted small mt-3">
-                  Note: Department, Designation, and Reporting Manager configuration are typically managed by HR in specialized tools.
+                <div className="col-md-4 mt-4">
+                  <label className="form-label" htmlFor="present-shift">Shift</label>
+                  {isHR ? (
+                    <select id="present-shift" className="form-select" {...presentForm.register('shiftId')}>
+                      <option value="">No shift</option>
+                      {shiftsList.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.shiftName}
+                          {s.holidayCalendarName ? ` (${s.holidayCalendarName})` : ''}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      id="present-shift"
+                      className="form-control"
+                      disabled
+                      readOnly
+                      value={
+                        profile?.presentDetail?.shift?.shiftName
+                          ? `${profile.presentDetail.shift.shiftName}${
+                              profile.presentDetail.shift.holidayCalendar?.calendarName
+                                ? ` (${profile.presentDetail.shift.holidayCalendar.calendarName})`
+                                : ''
+                            }`
+                          : 'Not assigned'
+                      }
+                    />
+                  )}
                 </div>
               </div>
               {isHR && (

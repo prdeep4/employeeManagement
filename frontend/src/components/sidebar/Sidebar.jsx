@@ -12,6 +12,9 @@ const Sidebar = () => {
   const showUsers = hasRelativePermission(permissions, 'MENU_USERS');
   const showCredentials = hasRelativePermission(permissions, 'MENU_CREDENTIALS');
   const showDsrReview = hasRelativePermission(permissions, 'MENU_DSR_REVIEW');
+  const showDsrHrReview = hasRelativePermission(permissions, 'DSR_VIEW_ALL');
+  const showLeaveReview = hasRelativePermission(permissions, 'MENU_LEAVE_REVIEW');
+  const showLeaveHrReview = hasRelativePermission(permissions, 'LEAVE_VIEW_ALL');
 
   const defaultTo = showDashboard
     ? '/dashboard'
@@ -28,6 +31,11 @@ const Sidebar = () => {
         <li>
           <NavLink className="nav-link" to="/dashboard" end>
             Dashboard
+          </NavLink>
+        </li>
+        <li>
+          <NavLink className="nav-link" to="/my-profile">
+            My Profile
           </NavLink>
         </li>
         {showUsers && (
@@ -56,18 +64,44 @@ const Sidebar = () => {
             My DSR
           </NavLink>
         </li>
+        <li>
+          <NavLink className="nav-link" to="/my-holidays">
+            My Holidays
+          </NavLink>
+        </li>
+        <li>
+          <NavLink className="nav-link" to="/my-leaves">
+            My Leaves
+          </NavLink>
+        </li>
         {showDsrReview && (
           <li>
             <NavLink className="nav-link" to="/dsr-review">
-              DSR Review
+              DSR Review (Manager)
             </NavLink>
           </li>
         )}
-        <li>
-          <NavLink className="nav-link" to="/my-profile">
-            My Profile
-          </NavLink>
-        </li>
+        {showDsrHrReview && (
+          <li>
+            <NavLink className="nav-link" to="/dsr-hr-review">
+              DSR Review (HR)
+            </NavLink>
+          </li>
+        )}
+        {showLeaveReview && (
+          <li>
+            <NavLink className="nav-link" to="/leave-review">
+              Leave Review (Manager)
+            </NavLink>
+          </li>
+        )}
+        {showLeaveHrReview && (
+          <li>
+            <NavLink className="nav-link" to="/leave-hr-review">
+              Leave Review (HR)
+            </NavLink>
+          </li>
+        )}
       </ul>
     </aside>
   );

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EmployeeManagement.Api.Models
 {
-    [Table("auth")]
+    [Table("auths")]
     public class Auth
     {
         [Key]

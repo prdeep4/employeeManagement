@@ -21,8 +21,9 @@ builder.Services.AddCors(options =>
 });
 
 // Setup DbContext
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
 // Setup Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -44,8 +45,11 @@ builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IJwtService, Employ
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.ICredentialProvisionService, EmployeeManagement.Api.Services.CredentialProvisionService>();
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IProfileService, EmployeeManagement.Api.Services.ProfileService>();
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IConfigurationService, EmployeeManagement.Api.Services.ConfigurationService>();
+builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IDashboardService, EmployeeManagement.Api.Services.DashboardService>();
 builder.Services.AddSingleton<EmployeeManagement.Api.Interfaces.IExceptionFileLogService, EmployeeManagement.Api.Services.ExceptionFileLogService>();
 builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IDsrService, EmployeeManagement.Api.Services.DsrService>();
+builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.IHolidayService, EmployeeManagement.Api.Services.HolidayService>();
+builder.Services.AddScoped<EmployeeManagement.Api.Interfaces.ILeaveService, EmployeeManagement.Api.Services.LeaveService>();
 
 builder.Services.AddControllers(options =>
 {

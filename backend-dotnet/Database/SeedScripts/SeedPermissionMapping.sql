@@ -1,29 +1,40 @@
-SET IDENTITY_INSERT [user_type_permission_mapping] ON;
+-- Assign core system permissions to HR / Admin-style user types (idempotent)
+-- Run after SeedPermissions.sql so rows exist in system_permissions.
 
-INSERT INTO [user_type_permission_mapping] ([id], [user_type_id], [permission_id]) VALUES 
-(1, 1, 1),
-(2, 1, 2),
-(3, 1, 3),
-(4, 1, 4),
-(5, 1, 5),
-(6, 1, 6),
-(7, 1, 7),
-(8, 1, 8),
-(9, 1, 9),
-(10, 1, 10),
-(11, 1, 11),
-(12, 1, 12),
-(13, 1, 13),
-(14, 1, 14),
-(15, 1, 15),
-(16, 1, 16),
-(17, 1, 17),
-(18, 1, 18),
-(19, 1, 19),
-(20, 1, 20),
-(21, 1, 21),
-(22, 1, 22),
-(23, 1, 23);
-
-SET IDENTITY_INSERT [user_type_permission_mapping] OFF;
+INSERT INTO user_type_permission_mapping (user_type_id, permission_id)
+SELECT ut.id, sp.id
+FROM user_types ut
+CROSS JOIN system_permissions sp
+WHERE (ut.type_name LIKE '%Admin%' OR ut.type_name LIKE '%HR%')
+  AND sp.[permission] IN (
+      'USER_CREATE',
+      'USER_GET_ALL',
+      'USER_UPDATE',
+      'USER_DELETE',
+      'MENU_DASHBOARD',
+      'MENU_USERS',
+      'MENU_EMPLOYEES_WORKSPACE',
+      'MENU_REPORTING_HIERARCHY',
+      'MENU_CREDENTIALS',
+      'MENU_MASTER_DATA',
+      'MENU_APPROVALS',
+      'AUTH_CREATE_CREDENTIAL',
+      'DSR_APPROVE',
+      'DSR_REJECT',
+      'DEPARTMENT_CREATE',
+      'DEPARTMENT_UPDATE',
+      'DEPARTMENT_DELETE',
+      'DESIGNATION_CREATE',
+      'DESIGNATION_UPDATE',
+      'DESIGNATION_DELETE',
+      'PROJECT_CREATE',
+      'PROJECT_UPDATE',
+      'PROJECT_DELETE'
+  )
+  AND NOT EXISTS (
+      SELECT 1
+      FROM user_type_permission_mapping m
+      WHERE m.user_type_id = ut.id
+        AND m.permission_id = sp.id
+  );
 GO

@@ -62,5 +62,11 @@ namespace EmployeeManagement.Api.Models
         public DateTime? AppraisalDate { get; set; }
         [Column("next_appraisal_date")]
         public DateTime? NextAppraisalDate { get; set; }
+
+        [Column("shift_id")]
+        public long? ShiftId { get; set; }
+
+        [ForeignKey("ShiftId")]
+        public Shift? Shift { get; set; }
     }
 }
