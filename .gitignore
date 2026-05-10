@@ -44,6 +44,9 @@ lerna-debug.log*
 # Scratch helpers under the API folder (nested obj/*.cs must not compile into the main API project)
 /backend-dotnet/tools/
 
+# Local documentation (not tracked)
+/docs/
+
 # ─── Secrets (never commit) ────────────────────────────────────────
 *.pfx
 *.snk
