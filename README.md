@@ -150,6 +150,3 @@ Rebuild or refresh after changing it.
 
 ---
 
-## License
-
-Use and license terms are up to the repository owner; add a `LICENSE` file if you distribute this project.
